@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: postgres:15
+    container_name: pos_db
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    container_name: pos_backend
+    depends_on:
+      - db
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: pos_frontend
+    ports:
+      - "3000:80"
+
+volumes:
+  db_data:
