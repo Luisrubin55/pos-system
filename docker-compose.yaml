@@ -1,13 +1,13 @@
-version: '3.8'
-
 services:
 
   db:
     image: postgres:15
     container_name: pos_db
     restart: always
-    env_file:
-      - .env
+    environment:
+      POSTGRES_DB: pos_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
     volumes:
       - db_data:/var/lib/postgresql/data
     ports:
@@ -18,8 +18,6 @@ services:
     container_name: pos_backend
     depends_on:
       - db
-    env_file:
-      - .env
     ports:
       - "8080:8080"
 
