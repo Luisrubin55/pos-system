@@ -1,5 +1,6 @@
 package com.pos.axispos.Validation;
 
+import com.pos.axispos.Repositories.AuthenticateRepository;
 import com.pos.axispos.Services.Authenticate.IAuthenticateService;
 import com.pos.axispos.Services.Users.IUserService;
 import jakarta.validation.ConstraintValidator;
@@ -11,11 +12,14 @@ import org.springframework.stereotype.Component;
 public class ExistsByEmailValidation implements ConstraintValidator<ExistsByEmail, String> {
 
     @Autowired
-    private IAuthenticateService iAuthenticateService;
+    private AuthenticateRepository authenticateRepository;
+
+    public ExistsByEmailValidation() {}
 
     @Override
-    public boolean isValid(String email, ConstraintValidatorContext constraintValidatorContext) {
-        if (iAuthenticateService == null) return false;
-        return !iAuthenticateService.existsByEmail(email);
+    public boolean isValid(String email, ConstraintValidatorContext context) {
+        if (email == null || email.isBlank()) return true;
+        if (authenticateRepository == null) return true;
+        return !authenticateRepository.existsByEmail(email);
     }
 }
