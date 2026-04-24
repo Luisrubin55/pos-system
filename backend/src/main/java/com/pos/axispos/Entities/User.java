@@ -2,6 +2,7 @@ package com.pos.axispos.Entities;
 
 import com.pos.axispos.Validation.ExistsByEmail;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 
 import java.util.Date;
 
@@ -19,7 +20,8 @@ public class User {
     private Date birthdate;
     @Column(nullable = false, unique = true)
     private String username;
-
+    @Email
+    @ExistsByEmail
     @Column(nullable = false, unique = true)
     private String email;
     @Column(nullable = false)
